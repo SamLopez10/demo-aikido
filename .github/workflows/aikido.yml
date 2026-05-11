@@ -1,0 +1,24 @@
+name: Aikido Security Scan
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  aikido-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Aikido Security Scan
+        # This is a placeholder for the actual Aikido Action
+        # In a real demo, you would use: aikidosecurity/aikido-ci-action@v1
+        run: |
+          echo "Simulating Aikido Security Scan..."
+          echo "Scanning for SAST, SCA, Secrets, and IaC..."
+          # In reality, you'd set AIKIDO_API_KEY as a secret
+        env:
+          AIKIDO_API_KEY: ${{ secrets.AIKIDO_API_KEY }}

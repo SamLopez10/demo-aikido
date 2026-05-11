@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.env
+coverage
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

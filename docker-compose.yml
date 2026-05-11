@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:12
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123 # VULNERABILITY: Weak/Hardcoded password
+      POSTGRES_DB: aikido_demo
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://admin:password123@db:5432/aikido_demo
+      AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE # VULNERABILITY: Secret in Env
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - HOST=0.0.0.0
+    depends_on:
+      - backend
